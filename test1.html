@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>実力テスト 第1回 | 道路法令・道路関係諸法</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+    <div class="container mx-auto p-4 sm:p-8">
+        <header class="text-center mb-8">
+            <h1 class="text-3xl font-bold text-gray-700">実力テスト 第1回</h1>
+            <p class="text-gray-500">道路法令・道路関係諸法</p>
+        </header>
+
+        <div id="score-container" class="hidden bg-blue-100 border-l-4 border-blue-500 text-blue-700 p-4 mb-8 rounded-lg shadow-md">
+            <p class="font-bold text-xl" id="score-text"></p>
+        </div>
+
+        <main id="test-container" class="space-y-6">
+            <!-- Test questions will be dynamically inserted here -->
+        </main>
+
+        <footer class="text-center mt-12 space-y-4">
+            <button id="submit-btn" class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-8 rounded-lg text-lg transition-colors shadow-lg">採点する</button>
+            <div class="pt-4">
+                 <a href="index.html" class="bg-gray-500 hover:bg-gray-600 text-white font-bold py-3 px-6 rounded-lg transition-colors shadow-md">トップページへ戻る</a>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        const testData = [
+            { type: 'multiple-choice', question: "車両の幅の一般的制限値として正しいものはどれですか？", options: ['2.5m', '3.8m', '12m', '20t'], answer: '2.5m' },
+            { type: 'multiple-choice', question: "道路占用許可申請書に記載する必要がない事項はどれですか？", options: ['占用の目的', '施設の点検方法', '工事の時期', '道路の復旧方法'], answer: '施設の点検方法' },
+            { type: 'multiple-choice', question: "道路の占用許可を必要としない行為はどれですか？", options: ['水道管を道路下に埋設する', '広告塔を設置する', '道路管理者がその道路の防護柵を設置する', '高架下に店舗を設置する'], answer: '道路管理者がその道路の防護柵を設置する' },
+            { type: 'multiple-choice', question: "車両の総重量が25tの車両が、特例として走行できることがありますが、一般的制限値はいくつですか？", options: ['10t', '15t', '20t', '25t'], answer: '20t' },
+            { type: 'multiple-choice', question: "道路「使用」許可は、誰に申請しますか？", options: ['道路管理者', '警察署長', '市役所', '消防署長'], answer: '警察署長' },
+            { type: 'multiple-choice', question: "車両の長さの最高限度（一般的制限値）はどれですか？", options: ['2.5m', '3.8m', '10m', '12m'], answer: '12m' },
+            { type: 'multiple-choice', question: "道路占用許可申請書の7つの必須記載事項に含まれないものはどれですか？", options: ['占用の場所', '工事実施の方法', '近隣への影響', '工作物の構造'], answer: '近隣への影響' },
+            { type: 'multiple-choice', question: "「軸重」とは何ですか？", options: ['車両全体の重さ', '1つの車輪にかかる重さ', '1本の車軸にかかる重さ', '積載している荷物の重さ'], answer: '1本の車軸にかかる重さ' },
+            { type: 'multiple-choice', question: "道路占用が「継続的な使用」を指すのに対し、道路使用が指すのはどのような使用ですか？", options: ['永久的な使用', '一時的な使用', '無料での使用', '許可が不要な使用'], answer: '一時的な使用' },
+            { type: 'multiple-choice', question: "車両の高さの一般的制限値は3.8mですが、これを超えて走行するためには何が必要ですか？", options: ['警察署長の道路使用許可', '道路管理者の特殊車両通行許可', '速度を落として走行すること', '夜間に走行すること'], answer: '道路管理者の特殊車両通行許可' },
+            { type: 'multiple-choice', question: "電柱を設置する工事を行う場合、占用許可のほかに使用許可も必要になるのはなぜですか？", options: ['電柱が重いから', '工事中に交通規制を行う可能性があるから', '電気を使うから', '占用許可だけでは不十分だから'], answer: '工事中に交通規制を行う可能性があるから' },
+            { type: 'multiple-choice', question: "輪荷重の一般的制限値はどれですか？", options: ['5t', '10t', '2.5t', '20t'], answer: '5t' },
+            { type: 'multiple-choice', question: "道路占用許可申請書の「道路の復旧方法」には、どのようなことを記載しますか？", options: ['工事で出たゴミの処分方法', '工事前の状態と同じように舗装し直すことなど', '工事が遅れた場合の補償方法', '復旧工事の担当者名'], answer: '工事前の状態と同じように舗装し直すことなど' },
+            { type: 'multiple-choice', question: "車両の一般的制限値を超過しているものはどれですか？", options: ['総重量18t', '高さ3.5m', '長さ11.5m', '幅2.7m'], answer: '幅2.7m' },
+            { type: 'multiple-choice', question: "国道に関する道路占用許可の申請先は、原則としてどこですか？", options: ['国（国土交通省）', '都道府県', '市町村', '警察署'], answer: '国（国土交通省）' },
+            { type: 'multiple-choice', question: "道路法第32条に定められているのは、どちらの許可についてですか？", options: ['道路使用許可', '道路占用許可', '特殊車両通行許可', '建築確認申請'], answer: '道路占用許可' },
+            { type: 'multiple-choice', question: "道路情報提供装置の設置に占用許可が不要な場合でも、工事の際に警察の「使用許可」が必要なのはなぜですか？", options: ['装置が高価だから', '工事が交通の妨げになる可能性があるから', '道路管理者に権限がないから', '法律で決まっているから以外の理由はない'], answer: '工事が交通の妨げになる可能性があるから' },
+            { type: 'multiple-choice', question: "車両の一般的制限値を定めている法令は何ですか？", options: ['道路法', '道路交通法', '車両制限令', '建築基準法'], answer: '車両制限令' },
+            { type: 'multiple-choice', question: "道路占用許可申請書の「占用の目的」には、どのようなことを記載しますか？", options: ['いつからいつまで使うか', 'どこで使うか', '何のために使うか', 'どのように元に戻すか'], answer: '何のために使うか' },
+            { type: 'multiple-choice', question: "次のうち、道路占用許可が必要なものはどれですか？", options: ['マラソン大会で道路を一時的に交通規制する', '道路に面した店の看板を設置する', 'デモ行進で道路を行進する', '道路管理者が道路標識を設置する'], answer: '道路に面した店の看板を設置する' }
+        ];
+
+        function renderQuestions() {
+            const container = document.getElementById('test-container');
+            testData.forEach((item, index) => {
+                const questionWrapper = document.createElement('div');
+                questionWrapper.id = `question-wrapper-${index}`;
+                questionWrapper.className = 'bg-white p-6 rounded-lg shadow-md border-2 border-transparent transition-colors';
+
+                let content = `<p class="font-bold text-lg mb-4">問題 ${index + 1}: ${item.question}</p>`;
+                
+                if (item.type === 'multiple-choice') {
+                    content += `<div class="space-y-2">`;
+                    item.options.forEach((option, optionIndex) => {
+                        content += `
+                            <div>
+                                <input type="radio" id="q${index}_o${optionIndex}" name="q${index}" value="${option}" class="mr-2">
+                                <label for="q${index}_o${optionIndex}">${option}</label>
+                            </div>
+                        `;
+                    });
+                    content += `</div>`;
+                }
+                
+                questionWrapper.innerHTML = content;
+                container.appendChild(questionWrapper);
+            });
+        }
+
+        function gradeTest() {
+            let score = 0;
+            testData.forEach((item, index) => {
+                const wrapper = document.getElementById(`question-wrapper-${index}`);
+                const selected = document.querySelector(`input[name="q${index}"]:checked`);
+                let isCorrect = false;
+
+                if (selected && selected.value === item.answer) {
+                    score++;
+                    isCorrect = true;
+                }
+                
+                wrapper.classList.remove('border-transparent');
+                wrapper.classList.add(isCorrect ? 'border-green-500' : 'border-red-500');
+
+                const answerDiv = document.createElement('div');
+                answerDiv.className = 'mt-4 pt-4 border-t border-gray-200';
+                answerDiv.innerHTML = `<p class="font-bold text-gray-700">正解: ${item.answer}</p>`;
+                wrapper.appendChild(answerDiv);
+            });
+
+            const scoreContainer = document.getElementById('score-container');
+            const scoreText = document.getElementById('score-text');
+            scoreText.textContent = `あなたのスコア: ${score} / ${testData.length} 点`;
+            scoreContainer.classList.remove('hidden');
+
+            document.getElementById('submit-btn').disabled = true;
+            document.getElementById('submit-btn').classList.add('bg-gray-400', 'cursor-not-allowed');
+            window.scrollTo(0, 0);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderQuestions();
+            document.getElementById('submit-btn').addEventListener('click', gradeTest);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>練習問題 | 道路法令・道路関係諸法</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+    <div class="container mx-auto p-4 sm:p-8">
+        <header class="text-center mb-8">
+            <h1 class="text-3xl font-bold text-gray-700">練習問題</h1>
+            <p class="text-gray-500">道路法令・道路関係諸法</p>
+        </header>
+        <main id="practice-container" class="space-y-4">
+            <!-- Questions will be dynamically inserted here -->
+        </main>
+        <footer class="text-center mt-12">
+            <a href="index.html" class="bg-gray-500 hover:bg-gray-600 text-white font-bold py-3 px-6 rounded-lg transition-colors shadow-md">
+                トップページへ戻る
+            </a>
+        </footer>
+    </div>
+
+    <script>
+        const practiceData = [
+            { question: "「車両制限令」における、車両の総重量の一般的制限値として正しいものはどれですか？", options: ["10t", "20t", "25t", "5t"], answer: "20t", explanation: "車両と積載物の合計重量の上限です。特例として25tまで許容される場合もありますが、原則は20tです。" },
+            { question: "車両の「軸重」に関する一般的制限値はどれですか？", options: ["5t", "10t", "15t", "20t"], answer: "10t", explanation: "左右のタイヤをつなぐ1本の車軸にかかる重さの上限です。" },
+            { question: "車両の幅（全幅）の最高限度は何メートルですか？", options: ["2.0m", "3.8m", "2.5m", "12m"], answer: "2.5m", explanation: "これを超えると、特別な許可なく公道を走行することはできません。3.8mは高さ、12mは長さの制限値です。" },
+            { question: "車両の高さ（全高）の一般的制限値として正しいものはどれですか？", options: ["3.0m", "3.5m", "4.1m", "3.8m"], answer: "3.8m", explanation: "地面から車両の一番高い部分までの距離の制限です。4.1mは高さ指定道路で許可される場合の値です。" },
+            { question: "車両の長さ（全長）の最高限度はどれですか？", options: ["10m", "11m", "12m", "15m"], answer: "12m", explanation: "車両の前端から後端までの長さの上限です。" },
+            { question: "「輪荷重」の一般的制限値はどれですか？", options: ["2.5t", "5t", "7.5t", "10t"], answer: "5t", explanation: "1個の車輪にかかる重さの上限です。10tは軸重の制限値です。" },
+            { question: "車両の総重量が22tのトラックは、特別な許可なく公道を走行できますか？", options: ["できる", "できない", "高速道路のみ走行できる", "夜間のみ走行できる"], answer: "できない", explanation: "20tの一般的制限値を超過しているため、特別な許可が必要です。" },
+            { question: "車両の幅が2.6mの車両は、一般的制限値を超えていますか？", options: ["超えていない", "超えている", "どちらとも言えない", "条件による"], answer: "超えている", explanation: "幅の一般的制限値は2.5mなので、0.1m超過しています。" },
+            { question: "車両の高さが3.7mのバスは、一般的制限値の範囲内ですか？", options: ["範囲内である", "範囲外である", "どちらとも言えない", "条件による"], answer: "範囲内である", explanation: "高さの一般的制限値は3.8mなので、超えていません。" },
+            { question: "車両の長さが12.1mのトレーラーは、特別な許可が必要ですか？", options: ["必要ない", "必要である", "更新時のみ必要", "連結時のみ必要"], answer: "必要である", explanation: "長さの一般的制限値は12mなので、わずかに超過しており許可が必要です。" },
+            { question: "道路占用許可申請書に記載が義務付けられている事項は、次のうちどれですか？", options: ["工事費用の見積額", "工事担当者の連絡先", "道路の復旧方法", "周辺住民への説明方法"], answer: "道路の復旧方法", explanation: "占用終了後に道路をどのように元に戻すかは、法律で定められた7つの必須記載事項の一つです。" },
+            { question: "道路占用許可申請書の記載事項でないものはどれですか？", options: ["占用の目的", "施設の維持管理方法", "占用の期間", "占用の場所"], answer: "施設の維持管理方法", explanation: "占用許可申請の時点では、維持管理方法は必須記載事項ではありません。" },
+            { question: "「工作物、物件又は施設の構造」とは、道路占用許可申請書において具体的に何を示すものですか？", options: ["工事のスケジュール", "設置するものの大きさや材質", "工事中の交通整理の方法", "道路を元に戻す方法"], answer: "設置するものの大きさや材質", explanation: "電柱の高さや水道管の直径など、設置するものの詳細な仕様を指します。" },
+            { question: "道路法第32条2項で定められた、道路占用許可申請書の記載事項は全部でいくつありますか？", options: ["5つ", "6つ", "7つ", "8つ"], answer: "7つ", explanation: "目的、期間、場所、構造、工事実施の方法、工事の時期、道路の復旧方法の7項目です。" },
+            { question: "道路占用許可は、誰に対して申請するものですか？", options: ["警察署長", "消防署長", "道路管理者", "法務局"], answer: "道路管理者", explanation: "国、都道府県、市町村など、その道路を管理する主体に申請します。警察署長は道路「使用」許可の申請先です。" },
+            { question: "「道路占用」に該当する行為は次のうちどれですか？", options: ["道路でマラソン大会を開催する", "道路の地下にガス管を埋設する", "道路工事のために1週間、片側通行にする", "道路でデモ行進を行う"], answer: "道路の地下にガス管を埋設する", explanation: "継続的に道路の空間を使用するため、占用許可が必要です。他は一時的な道路「使用」許可の対象です。" },
+            { question: "道路占用許可申請書の「工事実施の方法」に記載すべき内容として最も適切なものはどれですか？", options: ["工事で使う重機の種類", "工事の具体的な手順や安全対策", "設置する電柱の高さ", "工事の開始日と終了日"], answer: "工事の具体的な手順や安全対策", explanation: "どのように工事を進めるか、交通規制をどうするかなどを記載します。" },
+            { question: "道路の「占用」と「使用」の最も大きな違いは何ですか？", options: ["申請先の違い", "費用の有無", "使用の継続性", "許可の難易度"], answer: "使用の継続性", explanation: "占用は継続的・長期間、使用は一時的な行為を指すのが最も本質的な違いです。" },
+            { question: "申請書の「占用の期間」と「工事の時期」の違いは何ですか？", options: ["違いはない", "「占用の期間」は設置物が存在する全期間、「工事の時期」はその設置工事を行う期間を指す", "「占用の期間」は申請から許可までの期間、「工事の時期」は実際に工事を始める日を指す", "「占用の期間」は更新できないが、「工事の時期」は延長できる"], answer: "「占用の期間」は設置物が存在する全期間、「工事の時期」はその設置工事を行う期間を指す", explanation: "占用期間は電柱が存在し続ける期間、工事時期はそれを立てるための工事期間という関係です。" },
+            { question: "道路占用許可を得ずに電柱を設置した場合、どうなりますか？", options: ["特に問題ない", "法律に基づき罰則が科されたり、撤去を命じられたりする", "後から申請すれば許可される", "占用料を2倍支払う必要がある"], answer: "法律に基づき罰則が科されたり、撤去を命じられたりする", explanation: "不法占用となり、原状回復や罰則の対象となります。" },
+            { question: "次のうち、道路の占用許可を「必要としない」ものはどれですか？", options: ["電力会社が電柱を設置する", "ガス会社が道路下にガス管を埋設する", "道路管理者が、その道路に道路情報提供装置を設置する", "民間企業が高架下に店舗を設置する"], answer: "道路管理者が、その道路に道路情報提供装置を設置する", explanation: "道路管理者が管理のために設置する設備は「道路の付属物」とみなされ、占用許可は不要です。" },
+            { question: "「道路使用許可」の申請先はどこですか？", options: ["道路管理者", "管轄の警察署長", "管轄の消防署長", "国土交通大臣"], answer: "管轄の警察署長", explanation: "道路交通法に基づき、交通への影響を管理する警察署長に申請します。" },
+            { question: "道路情報提供装置が道路の「付属物」と見なされるのはなぜですか？", options: ["電気で動くから", "高価な設備だから", "道路管理者が道路の安全な利用のために設置するものだから", "景観を良くするためだから"], answer: "道路管理者が道路の安全な利用のために設置するものだから", explanation: "道路を管理するという本来の目的のために設置されるため、道路と一体のものとして扱われます。" },
+            { question: "工事のために一時的に道路を使用する場合、占用許可と使用許可の両方が必要になることがありますか？", options: ["両方が必要になることはない", "どちらか一方だけでよい", "両方が必要になることが多い", "占用許可があれば使用許可は不要"], answer: "両方が必要になることが多い", explanation: "例えば、電柱設置工事（占用）のために交通規制（使用）を行う場合など、両方が必要になります。" },
+            { question: "次のうち、道路「占用」許可が必要な可能性が最も高いものはどれですか？", options: ["道路脇に石碑を建てる", "お祭りで神輿が道路を通る", "引越しでトラックを3時間駐車する", "映画のロケーション撮影を1日行う"], answer: "道路脇に石碑を建てる", explanation: "継続的に設置されるため、占用許可が必要です。他は一時的な使用です。" },
+            { question: "市道に設置されている道路情報提供装置の所有者は、一般的に誰と考えられますか？", options: ["警察", "国（国土交通省）", "市（道路局など）", "設置した民間業者"], answer: "市（道路局など）", explanation: "市道の道路管理者である市が、所有者となります。" },
+            { question: "道路占用許可の基準が、道路使用許可よりも厳しいとされる主な理由は何ですか？", options: ["申請書の様式が複雑だから", "所有権が絡む問題だから", "手数料が高いから", "許可までの期間が長いから"], answer: "所有権が絡む問題だから", explanation: "公共の財産である道路の一部を独占的に使用する権利に関わるため、慎重な判断が求められます。" },
+            { question: "道路管理者が道路情報提供装置を設置する工事を行う際、警察署長の道路「使用」許可は必要ですか？", options: ["必要ない", "必要である", "場合による", "道路管理者の判断に委ねられる"], answer: "必要である", explanation: "占用許可は不要でも、工事で交通規制を行う場合は、交通の安全を守る観点から警察の許可が必要です。" },
+            { question: "高架下のスペースに事務所を設置する行為は、なぜ道路占用許可が必要なのですか？", options: ["高架下は危険だから", "道路という公共の空間を継続的に使用するから", "騒音が大きいから", "必ず儲かるから"], answer: "道路という公共の空間を継続的に使用するから", explanation: "高架下も道路の一部であり、そこを独占的に使い続けることは占用にあたります。" },
+            { question: "郵便ポストを設置する行為は、道路占用許可と道路使用許可のどちらが必要ですか？", options: ["道路使用許可のみ", "道路占用許可のみ", "両方が必要になる場合がある", "どちらも必要ない"], answer: "両方が必要になる場合がある", explanation: "ポストを継続的に設置する「占用」許可と、その設置工事で交通に影響を与える場合の「使用」許可の両方が考えられます。" }
+        ];
+
+        function toggleAnswer(button, index) {
+            const answerDiv = document.getElementById(`answer-${index}`);
+            const isHidden = answerDiv.classList.contains('hidden');
+            if (isHidden) {
+                answerDiv.classList.remove('hidden');
+                button.textContent = '解答・解説を隠す';
+            } else {
+                answerDiv.classList.add('hidden');
+                button.textContent = '解答・解説を表示';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('practice-container');
+            practiceData.forEach((item, index) => {
+                const questionElement = document.createElement('div');
+                questionElement.className = 'bg-white p-6 rounded-lg shadow-md';
+                
+                let optionsHtml = item.options.map(option => {
+                    // 正解の選択肢に色を付けるが、答え表示エリアでのみ有効にする
+                    // ここでは単純にリストアップする
+                    return `<li class="list-none p-1">${option}</li>`;
+                }).join('');
+
+                questionElement.innerHTML = `
+                    <p class="font-bold text-lg mb-2">問題 ${index + 1}: ${item.question}</p>
+                    <ul class="space-y-1 text-gray-700 mb-4 pl-4">
+                        ${optionsHtml}
+                    </ul>
+                    <button onclick="toggleAnswer(this, ${index})" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-md transition-colors text-sm">解答・解説を表示</button>
+                    <div id="answer-${index}" class="hidden mt-4 pt-4 border-t border-gray-200">
+                        <p class="mb-2"><span class="font-bold text-green-600">正解:</span> ${item.answer}</p>
+                        <p><span class="font-bold text-gray-600">解説:</span> ${item.explanation}</p>
+                    </div>
+                `;
+                container.appendChild(questionElement);
+            });
+        });
+    </script>
+</body>
+</html>
+
